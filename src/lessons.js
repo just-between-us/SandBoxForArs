@@ -16,7 +16,6 @@ export const lessons = [
       { name: 'margin', label: 'Margin', value: 16, min: 0, max: 36, unit: 'px' },
     ],
     code: ({ padding, border, margin }) => `.demo-box {\n  box-sizing: border-box;\n  padding: ${padding}px;\n  border: ${border}px solid #ff9657;\n  margin: ${margin}px;\n}`,
-    exercise: 'Поставь одинаковые значения для padding и margin. Сравни области на схеме, затем проверь размеры в DevTools на вкладке Computed.',
   },
   {
     id: 'flex',

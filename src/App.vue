@@ -1,6 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onUnmounted, ref } from 'vue'
 import AsciiBackground from './AsciiBackground.vue'
+import BoxModelLesson from './BoxModelLesson.vue'
 import HtmlSelectorsLesson from './HtmlSelectorsLesson.vue'
 import LessonPreview from './LessonPreview.vue'
 import { lessons } from './lessons.js'
@@ -116,6 +117,7 @@ const projects = [
             <p>{{ activeLesson.description }}</p>
           </div>
           <HtmlSelectorsLesson v-if="activeLesson.id === 'html'" />
+          <BoxModelLesson v-else-if="activeLesson.id === 'box'" :lesson="activeLesson" />
           <template v-else>
             <LessonPreview :key="activeLesson.id" :lesson="activeLesson" />
             <div class="lesson-task">

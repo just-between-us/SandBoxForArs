@@ -7,7 +7,9 @@ const props = defineProps({
   starter: Object,
   storageKey: { type: String, default: 'fox-lab-playground' },
   previewTitle: { type: String, default: 'Результат песочницы' },
+  inspectSelector: String,
 })
+const emit = defineEmits(['preview-inspected'])
 
 const starter = props.starter ?? {
   html: `<article class="card">\n  <h1>Привет, Арсений!</h1>\n  <p>Здесь можно собрать свою карточку.</p>\n</article>`,
@@ -32,6 +34,8 @@ const savedDraft = readDraft() ?? starter
 const html = ref(savedDraft.html)
 const css = ref(savedDraft.css)
 const theme = ref(document.documentElement.dataset.theme)
+const previewFrame = ref(null)
+let previewObserver
 
 function restoreDraft() {
   const saved = readDraft()
@@ -51,16 +55,29 @@ function updateTheme(event) {
   theme.value = event.detail
 }
 
+function inspectPreview() {
+  if (!props.inspectSelector) return
+  const previewDocument = previewFrame.value?.contentDocument
+  if (previewDocument?.URL === 'about:srcdoc') {
+    emit('preview-inspected', previewDocument.querySelector(props.inspectSelector))
+  }
+}
+
 onMounted(() => {
   window.addEventListener('pageshow', restoreDraft)
   window.addEventListener('storage', restoreOnStorageChange)
   window.addEventListener(themeChangeEvent, updateTheme)
+  if (props.inspectSelector) {
+    previewObserver = new ResizeObserver(inspectPreview)
+    previewObserver.observe(previewFrame.value)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('pageshow', restoreDraft)
   window.removeEventListener('storage', restoreOnStorageChange)
   window.removeEventListener(themeChangeEvent, updateTheme)
+  previewObserver?.disconnect()
 })
 
 watch([html, css], ([nextHtml, nextCss]) => {
@@ -85,7 +102,7 @@ const preview = computed(() => {
     ${safeCss}
   </style>
 </head>
-<body>${html.value}</body>
+<body>${props.inspectSelector ? starter.html : html.value}</body>
 </html>`
 })
 
@@ -99,14 +116,23 @@ function reset() {
   <div class="playground">
     <div class="editors">
       <CodeEditor v-model="css" language="css" />
-      <CodeEditor v-model="html" language="html" />
+      <section v-if="inspectSelector" class="editor editor--html" aria-label="HTML примера">
+        <div class="pane-bar"><span class="pane-label">HTML примера</span></div>
+        <pre class="practice-markup"><code>{{ starter.html }}</code></pre>
+      </section>
+      <CodeEditor v-else v-model="html" language="html" />
     </div>
     <div class="playground-preview">
       <div class="pane-bar">
         <span class="pane-label"><span class="live-dot" aria-hidden="true"></span> Предпросмотр</span>
         <button class="text-button" type="button" @click="reset">Вернуть пример</button>
       </div>
-      <iframe :title="previewTitle" sandbox="" :srcdoc="preview"></iframe>
+      <!-- В проверяемом упражнении HTML задан уроком, а скрипты по-прежнему заблокированы. -->
+      <iframe ref="previewFrame" :title="previewTitle" :sandbox="inspectSelector ? 'allow-same-origin' : ''" :srcdoc="preview" @load="inspectPreview"></iframe>
     </div>
   </div>
 </template>
+
+<style scoped>
+.practice-markup { margin: 0; min-height: 0; padding: 12px; overflow: auto; color: var(--muted); font: 13px/1.55 var(--mono); }
+</style>
