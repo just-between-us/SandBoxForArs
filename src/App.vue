@@ -1,7 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, ref } from 'vue'
+import AsciiBackground from './AsciiBackground.vue'
 import LessonPreview from './LessonPreview.vue'
-import foxHero from './assets/fox-hero.jpg'
 import { lessons } from './lessons.js'
 
 const Playground = defineAsyncComponent(() => import('./Playground.vue'))
@@ -21,10 +21,7 @@ const projects = [
 
   <header id="top" class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Fox Lab, в начало страницы">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span>Fox<span class="brand-accent">Lab</span></span>
-      </a>
+      <a class="brand" href="#top" aria-label="Lab, в начало страницы">Lab</a>
       <nav class="site-nav" aria-label="Разделы страницы">
         <a href="#lab" @click="activeId = activeLesson?.id ?? lessons[0].id">Уроки</a>
         <a href="#exercises">Задания</a>
@@ -36,10 +33,10 @@ const projects = [
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" :src="foxHero" alt="" width="1100" height="733" fetchpriority="high" />
-      <div class="hero-content">
+      <AsciiBackground />
+      <div class="container">
         <p class="eyebrow"><span class="accent-dot" aria-hidden="true"></span> Для Арсения Fox</p>
         <h1 id="hero-title">HTML &amp; CSS<span>на практике.</span></h1>
         <p class="hero-description">Меняй разметку, пробуй стили и сразу смотри, что получилось. От первой карточки до адаптивной сетки.</p>
@@ -50,7 +47,7 @@ const projects = [
       </div>
     </section>
 
-    <section id="lab" class="lab section" aria-labelledby="lab-title" tabindex="-1">
+    <section id="lab" class="container lab section" aria-labelledby="lab-title" tabindex="-1">
       <div class="section-heading">
         <div>
           <h2 id="lab-title">Лаборатория</h2>
@@ -94,7 +91,7 @@ const projects = [
       </div>
     </section>
 
-    <section id="exercises" class="section exercises" aria-labelledby="exercises-title">
+    <section id="exercises" class="container section exercises" aria-labelledby="exercises-title">
       <div class="section-heading">
         <div>
           <h2 id="exercises-title">Задания для практики</h2>
@@ -111,7 +108,7 @@ const projects = [
       </div>
     </section>
 
-    <section id="workflow" class="section workflow" aria-labelledby="workflow-title">
+    <section id="workflow" class="container section workflow" aria-labelledby="workflow-title">
       <div>
         <h2 id="workflow-title">Практика в VS Code</h2>
         <p>Открой браузер рядом с редактором. Vite обновляет открытое приложение, когда ты сохраняешь разметку или стили.</p>
@@ -126,7 +123,7 @@ const projects = [
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Fox<span class="brand-accent">Lab</span> <span class="footer-separator">/</span> HTML и CSS</span>
+      <span>Lab <span class="footer-separator">/</span> HTML и CSS</span>
       <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
