@@ -1,0 +1,90 @@
+/* Стили учебных примеров. У оформления сайта отдельный файл styles.css. */
+
+.demo-article {
+  width: min(100%, 322px);
+  padding: 20px;
+  border: 1px solid #624536;
+  border-radius: 12px;
+  background: #271d17;
+}
+
+.demo-article__mark {
+  display: inline-grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 7px;
+  background: #3d2b20;
+  color: var(--demo-accent, #ff9657);
+}
+
+.demo-article h3 { margin-top: 9px; color: var(--demo-accent, #ff9657); font-size: 23px; }
+.demo-article p { margin-top: 4px; color: #e8d4c5; font-size: 14px; }
+.demo-article a { display: inline-block; margin-top: 13px; color: #fff1e6; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Внешняя обёртка позволяет увидеть прозрачный margin учебного блока. */
+.demo-box-diagram { display: flow-root; width: fit-content; max-width: 100%; background: #574238; }
+.demo-box { box-sizing: border-box; padding: var(--demo-padding); border: var(--demo-border) solid #ff9657; margin: var(--demo-margin); background: #645638; }
+.demo-box__content { padding: 8px 13px; background: #293d33; color: #d1f0d5; font: 14px var(--mono); text-align: center; }
+.box-legend { display: flex; flex-wrap: wrap; gap: 7px 14px; padding: 0 13px 12px; color: var(--muted); font-size: 12px; }
+.box-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.box-legend i { width: 9px; height: 9px; border-radius: 2px; }
+.legend-margin { background: #8d6755; }
+.legend-border { background: #ff9657; }
+.legend-padding { background: #b19856; }
+.legend-content { background: #719882; }
+
+.demo-flex, .demo-grid, .demo-responsive__grid {
+  max-width: 100%;
+  padding: 10px;
+  border: 1px dashed #856452;
+  border-radius: 10px;
+  background: #211a16;
+}
+
+.demo-flex {
+  display: flex;
+  flex-direction: var(--demo-direction);
+  justify-content: var(--demo-justify);
+  gap: var(--demo-gap);
+  width: 380px;
+  min-height: 188px;
+}
+
+.demo-flex > div, .demo-grid > div, .demo-responsive__grid > div {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid #784e34;
+  border-radius: 6px;
+  background: #39271d;
+  color: #ffcbab;
+  font: 650 14px var(--mono);
+}
+
+.demo-flex { align-items: flex-start; }
+.demo-flex > div { min-width: 36px; }
+.demo-grid { display: grid; grid-template-columns: repeat(var(--demo-columns), minmax(0, 1fr)); gap: var(--demo-gap); width: 430px; }
+
+/* Container query реагирует на ширину примера. Media query реагирует на ширину окна. */
+.demo-responsive { width: var(--demo-width); max-width: 100%; container-type: inline-size; }
+.demo-responsive__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+
+@container (min-width: 420px) {
+  .demo-responsive__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.demo-form { display: grid; gap: 8px; width: min(100%, 330px); padding: 15px; border: 1px solid #624536; border-radius: 10px; background: #271d17; }
+.demo-form label { font-size: 14px; font-weight: 650; }
+.demo-form input { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid #8a6550; border-radius: 5px; background: #191411; color: var(--text); }
+.demo-form :focus-visible { outline: var(--demo-outline) solid #ff9657; outline-offset: 3px; }
+.demo-form button, .demo-motion { width: fit-content; padding: 7px 12px; border: 1px solid #b97852; border-radius: 6px; background: #573522; color: #ffeadc; font-size: 14px; font-weight: 700; }
+.demo-form__message { min-height: 1.2em; color: #b9e090; font-size: 13px; }
+
+.demo-motion { padding: 13px 16px; transition: transform var(--demo-duration) ease; }
+.demo-motion:is(:hover, :focus-visible) { transform: translateY(calc(-1 * var(--demo-lift))); }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-motion:is(:hover, :focus-visible) { transition: none; transform: none; }
+}
