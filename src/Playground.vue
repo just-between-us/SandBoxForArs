@@ -1,5 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import CodeEditor from './CodeEditor.vue'
+import { themeChangeEvent } from './theme.js'
 
 const starter = {
   html: `<article class="card">\n  <h1>Привет, Арсений!</h1>\n  <p>Здесь можно собрать свою карточку.</p>\n</article>`,
@@ -23,6 +25,7 @@ function readDraft() {
 const savedDraft = readDraft() ?? starter
 const html = ref(savedDraft.html)
 const css = ref(savedDraft.css)
+const theme = ref(document.documentElement.dataset.theme)
 
 function restoreDraft() {
   const saved = readDraft()
@@ -38,14 +41,20 @@ function restoreOnStorageChange(event) {
   }
 }
 
+function updateTheme(event) {
+  theme.value = event.detail
+}
+
 onMounted(() => {
   window.addEventListener('pageshow', restoreDraft)
   window.addEventListener('storage', restoreOnStorageChange)
+  window.addEventListener(themeChangeEvent, updateTheme)
 })
 
 onUnmounted(() => {
   window.removeEventListener('pageshow', restoreDraft)
   window.removeEventListener('storage', restoreOnStorageChange)
+  window.removeEventListener(themeChangeEvent, updateTheme)
 })
 
 watch([html, css], ([nextHtml, nextCss]) => {
@@ -58,6 +67,7 @@ watch([html, css], ([nextHtml, nextCss]) => {
 
 const preview = computed(() => {
   const safeCss = css.value.replace(/<\/style/gi, '<\\/style')
+  const light = theme.value === 'light'
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -65,7 +75,7 @@ const preview = computed(() => {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
   <style>
-    body { margin: 16px; background: #111210; color: #f3efea; font: 16px/1.5 system-ui, sans-serif; }
+    body { margin: 16px; background: ${light ? '#fafafa' : '#141414'}; color: ${light ? '#1b1b1b' : '#f4f4f4'}; font: 16px/1.5 system-ui, sans-serif; }
     ${safeCss}
   </style>
 </head>
@@ -82,14 +92,8 @@ function reset() {
 <template>
   <div class="playground">
     <div class="editors">
-      <label class="editor">
-        <span class="pane-bar pane-label">CSS</span>
-        <textarea v-model="css" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" />
-      </label>
-      <label class="editor">
-        <span class="pane-bar pane-label">HTML</span>
-        <textarea v-model="html" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" />
-      </label>
+      <CodeEditor v-model="css" language="css" />
+      <CodeEditor v-model="html" language="html" />
     </div>
     <div class="playground-preview">
       <div class="pane-bar">

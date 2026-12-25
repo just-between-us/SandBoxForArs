@@ -1,9 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import LessonPreview from './LessonPreview.vue'
-import Playground from './Playground.vue'
 import foxHero from './assets/fox-hero.jpg'
 import { lessons } from './lessons.js'
+
+const Playground = defineAsyncComponent(() => import('./Playground.vue'))
 
 const activeId = ref(lessons[0].id)
 const activeLesson = computed(() => lessons.find(({ id }) => id === activeId.value))
@@ -28,7 +29,10 @@ const projects = [
         <a href="#lab" @click="activeId = activeLesson?.id ?? lessons[0].id">Уроки</a>
         <a href="#exercises">Задания</a>
       </nav>
-      <a class="header-action" href="./playground.html">Песочница <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="header-action" href="./playground.html">Песочница <span aria-hidden="true">↗</span></a>
+        <a class="header-action settings-link" href="./settings.html" aria-label="Настройки"><span aria-hidden="true">⚙</span><span class="settings-link-label">Настройки</span></a>
+      </div>
     </div>
   </header>
 

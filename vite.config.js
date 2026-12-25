@@ -9,7 +9,13 @@ export default defineConfig({
       input: [
         resolve(import.meta.dirname, 'index.html'),
         resolve(import.meta.dirname, 'playground.html'),
+        resolve(import.meta.dirname, 'settings.html'),
       ],
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'editor-parsers', test: /node_modules[\\/]@lezer[\\/]/ }],
+        },
+      },
     },
   },
 })
