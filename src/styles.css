@@ -143,12 +143,11 @@ code, kbd { font-family: var(--mono); }
 .section h2 { font-size: clamp(29px, 4vw, 41px); font-weight: 780; line-height: 1.1; letter-spacing: -.05em; }
 .section-heading p, .lesson-heading p, .workflow p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .lab-layout { display: grid; grid-template-columns: 242px minmax(0, 1fr); gap: 16px; align-items: start; }
-.lesson-list { display: grid; gap: 5px; padding: 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.lesson-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; border: 1px solid transparent; border-radius: 8px; padding: 6px 9px; background: transparent; color: var(--muted); text-align: left; font-size: 14px; font-weight: 650; }
-.lesson-button:hover { color: var(--text); background: var(--surface-raised); }
+.lesson-list { display: grid; gap: 8px; }
+.lesson-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; background: var(--surface); color: var(--muted); text-align: left; font-size: 14px; font-weight: 650; }
+.lesson-button:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-raised); }
 .lesson-button[aria-pressed="true"] { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); }
-.lesson-icon { display: inline-grid; flex: none; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-raised); color: var(--accent); font: 650 13px/1 var(--mono); }
-.lesson-button[aria-pressed="true"] .lesson-icon { border-color: var(--accent-line); background: var(--accent-soft); }
+.lesson-icon { display: inline-grid; flex: none; width: 28px; height: 28px; place-items: center; color: var(--accent); font: 650 13px/1 var(--mono); }
 .playground-tab { margin-top: 5px; }
 
 .lab-content { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -192,6 +191,7 @@ code, kbd { font-family: var(--mono); }
 
 .exercise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .exercise-card { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.exercise-card .lesson-icon { border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-raised); }
 .exercise-card h3 { margin-top: 12px; font-size: 18px; }
 .exercise-card p { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; padding: 24px; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--surface); }
