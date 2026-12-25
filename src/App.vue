@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onUnmounted, ref } from 'vue'
 import AsciiBackground from './AsciiBackground.vue'
 import HtmlSelectorsLesson from './HtmlSelectorsLesson.vue'
 import LessonPreview from './LessonPreview.vue'
@@ -11,7 +11,9 @@ const activeId = ref(lessons[0].id)
 const activeLesson = computed(() => lessons.find(({ id }) => id === activeId.value))
 const topicMenuKey = 'lab-compact-topic-menu'
 const compactTopics = ref(false)
+const topicList = ref(null)
 const topicMenuAction = computed(() => compactTopics.value ? 'Развернуть темы' : 'Свернуть темы')
+let topicListAnimation
 
 try {
   compactTopics.value = localStorage.getItem(topicMenuKey) === 'true'
@@ -19,14 +21,30 @@ try {
   // В браузере без хранилища меню открывается в обычном виде.
 }
 
-function toggleTopicMenu() {
+async function toggleTopicMenu() {
+  const list = topicList.value
+  const animateHeight = list && window.matchMedia('(max-width: 700px) and (prefers-reduced-motion: no-preference)').matches
+  const previousHeight = animateHeight ? list.getBoundingClientRect().height : 0
+  topicListAnimation?.cancel()
   compactTopics.value = !compactTopics.value
   try {
     localStorage.setItem(topicMenuKey, String(compactTopics.value))
   } catch {
     // Переключатель работает и без сохранения настройки.
   }
+
+  if (!animateHeight) return
+  await nextTick()
+  const height = list.getBoundingClientRect().height
+  if (height !== previousHeight) {
+    topicListAnimation = list.animate([
+      { height: `${previousHeight}px`, overflow: 'clip' },
+      { height: `${height}px`, overflow: 'clip' },
+    ], { duration: 260, easing: 'cubic-bezier(.2, .75, .25, 1)' })
+  }
 }
+
+onUnmounted(() => topicListAnimation?.cancel())
 
 const projects = [
   { icon: '</>', name: 'Карточка профиля', task: 'Сверстай карточку с именем, описанием и ссылкой. Вынеси цвет акцента в CSS-переменную.' },
@@ -76,11 +94,7 @@ const projects = [
 
       <div class="lab-layout" :class="{ 'lab-layout--compact': compactTopics }">
         <div class="lesson-menu">
-          <button class="lesson-menu-toggle" type="button" aria-controls="lesson-topics" :aria-expanded="!compactTopics" :aria-label="topicMenuAction" :title="topicMenuAction" @click="toggleTopicMenu">
-            <span class="lesson-menu-arrow" aria-hidden="true">{{ compactTopics ? '»' : '«' }}</span>
-            <span class="lesson-menu-toggle-label">{{ topicMenuAction }}</span>
-          </button>
-          <nav id="lesson-topics" class="lesson-list" aria-label="Темы лаборатории">
+          <nav id="lesson-topics" ref="topicList" class="lesson-list" aria-label="Темы лаборатории">
             <button v-for="lesson in lessons" :key="lesson.id" type="button" class="lesson-button" :aria-label="lesson.name" :title="compactTopics ? lesson.name : null" :aria-pressed="activeId === lesson.id" @click="activeId = lesson.id">
               <span class="lesson-icon" aria-hidden="true">{{ lesson.icon }}</span>
               <span class="lesson-name">{{ lesson.name }}</span>
@@ -90,6 +104,10 @@ const projects = [
               <span class="lesson-name">Своя песочница</span>
             </button>
           </nav>
+          <button class="lesson-menu-toggle" type="button" aria-controls="lesson-topics" :aria-expanded="!compactTopics" :aria-label="topicMenuAction" :title="topicMenuAction" @click="toggleTopicMenu">
+            <span class="lesson-menu-arrow" aria-hidden="true">{{ compactTopics ? '»' : '«' }}</span>
+            <span class="lesson-menu-toggle-label">{{ topicMenuAction }}</span>
+          </button>
         </div>
 
         <div v-if="activeLesson" class="lab-content">
