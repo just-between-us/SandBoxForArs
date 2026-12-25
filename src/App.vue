@@ -28,7 +28,7 @@ const projects = [
         <a href="#lab" @click="activeId = activeLesson?.id ?? lessons[0].id">Уроки</a>
         <a href="#exercises">Задания</a>
       </nav>
-      <a class="header-action" href="#lab" @click="activeId = 'playground'">Песочница <span aria-hidden="true">↗</span></a>
+      <a class="header-action" href="./playground.html">Песочница <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -78,9 +78,12 @@ const projects = [
         </div>
 
         <div v-else class="lab-content">
-          <div class="lesson-heading">
-            <h3>Своя песочница</h3>
-            <p>Пиши разметку и стили. Результат обновляется по мере ввода, а черновик сохраняется в этом браузере.</p>
+          <div class="lesson-heading lesson-heading--playground">
+            <div>
+              <h3>Своя песочница</h3>
+              <p>Результат обновляется по мере ввода, а черновик сохраняется в этом браузере.</p>
+            </div>
+            <a class="quiet-link" href="./playground.html">Открыть отдельно <span aria-hidden="true">↗</span></a>
           </div>
           <Playground />
         </div>

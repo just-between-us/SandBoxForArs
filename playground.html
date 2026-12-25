@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <meta name="description" content="Редактор HTML и CSS с живым предпросмотром в Fox Lab." />
+    <title>Своя песочница | Fox Lab</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#playground">К редакторам</a>
+    <header class="site-header">
+      <div class="workspace-width header-inner">
+        <a class="brand" href="./" aria-label="Fox Lab, главная страница">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span>Fox<span class="brand-accent">Lab</span></span>
+        </a>
+        <a class="header-action" href="./#lab"><span aria-hidden="true">←</span> К урокам</a>
+      </div>
+    </header>
+    <main class="workspace workspace-width">
+      <h1>Своя песочница</h1>
+      <p>Меняй CSS и HTML и сразу смотри результат. Черновик сохраняется в этом браузере.</p>
+      <div id="playground" tabindex="-1"></div>
+    </main>
+    <script type="module" src="/src/playground-main.js"></script>
+  </body>
+</html>

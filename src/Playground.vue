@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const starter = {
   html: `<article class="card">\n  <h1>Привет, Арсений!</h1>\n  <p>Здесь можно собрать свою карточку.</p>\n</article>`,
@@ -7,16 +7,46 @@ const starter = {
 }
 
 const storageKey = 'fox-lab-playground'
-let savedDraft
 
-try {
-  savedDraft = JSON.parse(localStorage.getItem(storageKey))
-} catch {
-  // Если браузер закрыл доступ к хранилищу, редакторы всё равно работают.
+function readDraft() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey))
+    return {
+      html: typeof saved?.html === 'string' ? saved.html : starter.html,
+      css: typeof saved?.css === 'string' ? saved.css : starter.css,
+    }
+  } catch {
+    // Если браузер закрыл доступ к хранилищу, редакторы всё равно работают.
+  }
 }
 
-const html = ref(typeof savedDraft?.html === 'string' ? savedDraft.html : starter.html)
-const css = ref(typeof savedDraft?.css === 'string' ? savedDraft.css : starter.css)
+const savedDraft = readDraft() ?? starter
+const html = ref(savedDraft.html)
+const css = ref(savedDraft.css)
+
+function restoreDraft() {
+  const saved = readDraft()
+  if (saved) {
+    html.value = saved.html
+    css.value = saved.css
+  }
+}
+
+function restoreOnStorageChange(event) {
+  if (event.storageArea === localStorage && (event.key === storageKey || event.key === null)) {
+    restoreDraft()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('pageshow', restoreDraft)
+  window.addEventListener('storage', restoreOnStorageChange)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('pageshow', restoreDraft)
+  window.removeEventListener('storage', restoreOnStorageChange)
+})
 
 watch([html, css], ([nextHtml, nextCss]) => {
   try {
@@ -35,7 +65,7 @@ const preview = computed(() => {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
   <style>
-    body { margin: 16px; color: #f3efea; font: 16px/1.5 system-ui, sans-serif; }
+    body { margin: 16px; background: #111210; color: #f3efea; font: 16px/1.5 system-ui, sans-serif; }
     ${safeCss}
   </style>
 </head>
