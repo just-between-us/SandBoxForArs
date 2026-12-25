@@ -1,6 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, ref } from 'vue'
 import AsciiBackground from './AsciiBackground.vue'
+import HtmlSelectorsLesson from './HtmlSelectorsLesson.vue'
 import LessonPreview from './LessonPreview.vue'
 import { lessons } from './lessons.js'
 
@@ -71,11 +72,14 @@ const projects = [
             <h3>{{ activeLesson.name }}</h3>
             <p>{{ activeLesson.description }}</p>
           </div>
-          <LessonPreview :key="activeLesson.id" :lesson="activeLesson" />
-          <div class="lesson-task">
-            <strong>Попробуй сам</strong>
-            <p>{{ activeLesson.exercise }}</p>
-          </div>
+          <HtmlSelectorsLesson v-if="activeLesson.id === 'html'" />
+          <template v-else>
+            <LessonPreview :key="activeLesson.id" :lesson="activeLesson" />
+            <div class="lesson-task">
+              <strong>Попробуй сам</strong>
+              <p>{{ activeLesson.exercise }}</p>
+            </div>
+          </template>
         </div>
 
         <div v-else class="lab-content">

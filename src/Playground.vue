@@ -3,12 +3,18 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import CodeEditor from './CodeEditor.vue'
 import { themeChangeEvent } from './theme.js'
 
-const starter = {
+const props = defineProps({
+  starter: Object,
+  storageKey: { type: String, default: 'fox-lab-playground' },
+  previewTitle: { type: String, default: 'Результат песочницы' },
+})
+
+const starter = props.starter ?? {
   html: `<article class="card">\n  <h1>Привет, Арсений!</h1>\n  <p>Здесь можно собрать свою карточку.</p>\n</article>`,
   css: `.card {\n  padding: 24px;\n  border: 1px solid #ff9657;\n  border-radius: 16px;\n  background: #241b16;\n  color: #fff5e9;\n}\n\n.card h1 {\n  color: #ff9657;\n}`,
 }
 
-const storageKey = 'fox-lab-playground'
+const { storageKey } = props
 
 function readDraft() {
   try {
@@ -100,7 +106,7 @@ function reset() {
         <span class="pane-label"><span class="live-dot" aria-hidden="true"></span> Предпросмотр</span>
         <button class="text-button" type="button" @click="reset">Вернуть пример</button>
       </div>
-      <iframe title="Результат песочницы" sandbox="" :srcdoc="preview"></iframe>
+      <iframe :title="previewTitle" sandbox="" :srcdoc="preview"></iframe>
     </div>
   </div>
 </template>

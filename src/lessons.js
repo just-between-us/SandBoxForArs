@@ -4,15 +4,6 @@ export const lessons = [
     icon: '</>',
     name: 'HTML и селекторы',
     description: 'Собери карточку из смысловых тегов и свяжи её с CSS через атрибут class.',
-    controls: [
-      { name: 'accent', label: 'Акцентный цвет', value: '#ff9657', options: [
-        { label: 'Оранжевый', value: '#ff9657' },
-        { label: 'Зелёный', value: '#b9e090' },
-        { label: 'Сиреневый', value: '#c9b4ff' },
-      ] },
-    ],
-    code: ({ accent }) => `<article class="demo-article">\n  <h3>Лисья тропа</h3>\n  <p>Маршрут для вечерней прогулки.</p>\n  <a href="#exercises">К заданиям</a>\n</article>\n\n.demo-article h3 { color: ${accent}; }`,
-    exercise: 'Добавь класс demo-highlight к карточке и задай ему рамку. Затем поменяй заголовок и проверь, что CSS по-прежнему применяется.',
   },
   {
     id: 'box',

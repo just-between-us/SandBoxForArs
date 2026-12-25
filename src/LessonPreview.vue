@@ -1,6 +1,5 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import PracticeCard from './PracticeCard.vue'
 
 const props = defineProps({
   lesson: { type: Object, required: true },
@@ -29,9 +28,7 @@ function reset() {
       </div>
 
       <div class="example-stage" :style="exampleStyles">
-        <PracticeCard v-if="lesson.id === 'html'" />
-
-        <div v-else-if="lesson.id === 'box'" class="demo-box-diagram">
+        <div v-if="lesson.id === 'box'" class="demo-box-diagram">
           <div class="demo-box">
             <div class="demo-box__content">Content</div>
           </div>
