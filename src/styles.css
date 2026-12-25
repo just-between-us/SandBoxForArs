@@ -142,12 +142,19 @@ code, kbd { font-family: var(--mono); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; margin-bottom: 22px; }
 .section h2 { font-size: clamp(29px, 4vw, 41px); font-weight: 780; line-height: 1.1; letter-spacing: -.05em; }
 .section-heading p, .lesson-heading p, .workflow p { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
-.lab-layout { display: grid; grid-template-columns: 242px minmax(0, 1fr); gap: 16px; align-items: start; }
+.lab-layout { --lesson-menu-width: 242px; display: grid; grid-template-columns: var(--lesson-menu-width) minmax(0, 1fr); gap: 16px; align-items: start; }
+.lab-layout--compact { --lesson-menu-width: 48px; }
+.lesson-menu { display: grid; gap: 8px; min-width: 0; }
+.lesson-menu-toggle { display: inline-flex; align-items: center; justify-content: center; justify-self: end; gap: 6px; min-height: 36px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 650; }
+.lesson-menu-toggle:hover { border-color: var(--line-strong); background: var(--surface-raised); }
+.lesson-menu-arrow { font-size: 18px; line-height: 1; }
 .lesson-list { display: grid; gap: 8px; }
 .lesson-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; background: var(--surface); color: var(--muted); text-align: left; font-size: 14px; font-weight: 650; }
 .lesson-button:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-raised); }
 .lesson-button[aria-pressed="true"] { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); }
 .lesson-icon { display: inline-grid; flex: none; width: 28px; height: 28px; place-items: center; color: var(--accent); font: 650 13px/1 var(--mono); }
+.lab-layout--compact .lesson-button { justify-content: center; padding-inline: 0; }
+.lab-layout--compact .lesson-name { display: none; }
 .playground-tab { margin-top: 5px; }
 
 .lab-content { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -227,12 +234,17 @@ code, kbd { font-family: var(--mono); }
   .container { width: calc(100% - 40px); }
   .hero h1 { font-size: clamp(47px, 8vw, 69px); }
   .hero-description { max-width: 350px; }
-  .lab-layout { grid-template-columns: 200px minmax(0, 1fr); }
+  .lab-layout:not(.lab-layout--compact) { --lesson-menu-width: 200px; }
   .lab-content { padding: 17px; }
 }
 
 @media (max-width: 800px) {
   .playground { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 701px) {
+  .lab-layout--compact .lesson-menu-toggle { justify-self: stretch; }
+  .lab-layout--compact .lesson-menu-toggle-label { display: none; }
 }
 
 @media (max-width: 700px) {
@@ -242,6 +254,7 @@ code, kbd { font-family: var(--mono); }
   .hero-ascii { opacity: .22; mask-image: linear-gradient(90deg, transparent 23%, #000 83%); }
   .lab-layout, .workflow { grid-template-columns: minmax(0, 1fr); }
   .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-layout--compact .lesson-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
   .playground-tab { margin-top: 0; }
   .exercise-grid { grid-template-columns: minmax(0, 1fr); }
 }

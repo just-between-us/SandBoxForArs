@@ -9,6 +9,24 @@ const Playground = defineAsyncComponent(() => import('./Playground.vue'))
 
 const activeId = ref(lessons[0].id)
 const activeLesson = computed(() => lessons.find(({ id }) => id === activeId.value))
+const topicMenuKey = 'lab-compact-topic-menu'
+const compactTopics = ref(false)
+const topicMenuAction = computed(() => compactTopics.value ? 'Развернуть темы' : 'Свернуть темы')
+
+try {
+  compactTopics.value = localStorage.getItem(topicMenuKey) === 'true'
+} catch {
+  // В браузере без хранилища меню открывается в обычном виде.
+}
+
+function toggleTopicMenu() {
+  compactTopics.value = !compactTopics.value
+  try {
+    localStorage.setItem(topicMenuKey, String(compactTopics.value))
+  } catch {
+    // Переключатель работает и без сохранения настройки.
+  }
+}
 
 const projects = [
   { icon: '</>', name: 'Карточка профиля', task: 'Сверстай карточку с именем, описанием и ссылкой. Вынеси цвет акцента в CSS-переменную.' },
@@ -56,16 +74,23 @@ const projects = [
         </div>
       </div>
 
-      <div class="lab-layout">
-        <nav class="lesson-list" aria-label="Темы лаборатории">
-          <button v-for="lesson in lessons" :key="lesson.id" type="button" class="lesson-button" :aria-pressed="activeId === lesson.id" @click="activeId = lesson.id">
-            <span class="lesson-icon" aria-hidden="true">{{ lesson.icon }}</span>
-            {{ lesson.name }}
+      <div class="lab-layout" :class="{ 'lab-layout--compact': compactTopics }">
+        <div class="lesson-menu">
+          <button class="lesson-menu-toggle" type="button" aria-controls="lesson-topics" :aria-expanded="!compactTopics" :aria-label="topicMenuAction" :title="topicMenuAction" @click="toggleTopicMenu">
+            <span class="lesson-menu-arrow" aria-hidden="true">{{ compactTopics ? '»' : '«' }}</span>
+            <span class="lesson-menu-toggle-label">{{ topicMenuAction }}</span>
           </button>
-          <button type="button" class="lesson-button playground-tab" :aria-pressed="activeId === 'playground'" @click="activeId = 'playground'">
-            <span class="lesson-icon" aria-hidden="true">✎</span> Своя песочница
-          </button>
-        </nav>
+          <nav id="lesson-topics" class="lesson-list" aria-label="Темы лаборатории">
+            <button v-for="lesson in lessons" :key="lesson.id" type="button" class="lesson-button" :aria-label="lesson.name" :title="compactTopics ? lesson.name : null" :aria-pressed="activeId === lesson.id" @click="activeId = lesson.id">
+              <span class="lesson-icon" aria-hidden="true">{{ lesson.icon }}</span>
+              <span class="lesson-name">{{ lesson.name }}</span>
+            </button>
+            <button type="button" class="lesson-button playground-tab" aria-label="Своя песочница" :title="compactTopics ? 'Своя песочница' : null" :aria-pressed="activeId === 'playground'" @click="activeId = 'playground'">
+              <span class="lesson-icon" aria-hidden="true">✎</span>
+              <span class="lesson-name">Своя песочница</span>
+            </button>
+          </nav>
+        </div>
 
         <div v-if="activeLesson" class="lab-content">
           <div class="lesson-heading">
