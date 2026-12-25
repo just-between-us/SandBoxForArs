@@ -8,3 +8,4 @@ initTheme((theme) => {
 })
 
 themeForm.addEventListener('change', () => setTheme(themeForm.elements.theme.value))
+themeForm.querySelector('fieldset').disabled = false
