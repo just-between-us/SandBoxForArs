@@ -15,7 +15,7 @@
   place-items: center;
   border-radius: 7px;
   background: var(--accent-soft);
-  color: var(--demo-accent, #ff9657);
+  color: white;
 }
 
 .demo-article h3 { margin-top: 9px; color: var(--demo-accent, #ff9657); font-size: 23px; }
@@ -26,9 +26,17 @@
 :root[data-theme="light"] .demo-article :is(p, a) { color: inherit; }
 
 /* Внешняя обёртка позволяет увидеть прозрачный margin учебного блока. */
-.demo-box-diagram { display: flow-root; width: fit-content; max-width: 100%; background: #574238; }
+.example-stage.example-stage--box { padding-block-start: 36px; }
+.demo-box-diagram { position: relative; display: flow-root; width: fit-content; max-width: 100%; background: #574238; }
 .demo-box { box-sizing: border-box; padding: var(--demo-padding); border: var(--demo-border) solid #ff9657; margin: var(--demo-margin); background: #645638; }
 .demo-box__content { padding: 8px 13px; background: #293d33; color: #d1f0d5; font: 14px var(--mono); text-align: center; }
+.demo-box-diagram[data-active-part="margin"] { background: #916853; }
+.demo-box-diagram[data-active-part="border"] .demo-box { border-color: #ffd3b5; }
+.demo-box-diagram[data-active-part="padding"] .demo-box { background: #a18a53; }
+.control--box { position: relative; }
+.box-tooltip { position: absolute; z-index: 1; bottom: calc(100% + 6px); padding: 4px 8px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 650; line-height: 1.45; white-space: nowrap; pointer-events: none; }
+.box-tooltip--diagram { left: 50%; transform: translateX(-50%); }
+.box-tooltip--control { left: 0; }
 .box-legend { display: flex; flex-wrap: wrap; gap: 7px 14px; padding: 0 13px 12px; color: var(--muted); font-size: 12px; }
 .box-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .box-legend i { width: 9px; height: 9px; border-radius: 2px; }

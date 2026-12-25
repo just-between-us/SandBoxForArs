@@ -1,0 +1,1 @@
+import{n,t}from"./styles-DUoXuvwB.js";var e=document.querySelector(`#theme-settings`);t(n=>{e.elements.theme.value=n}),e.addEventListener(`change`,()=>n(e.elements.theme.value)),e.querySelector(`fieldset`).disabled=!1;

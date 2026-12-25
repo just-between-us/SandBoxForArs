@@ -9,6 +9,17 @@ const props = defineProps({
 const defaults = Object.fromEntries(props.lesson.controls.map(({ name, value }) => [name, value]))
 const values = reactive({ ...defaults })
 const formMessage = ref('')
+const boxHints = props.lesson.id === 'box' ? {
+  padding: 'Внутренний отступ',
+  border: 'Рамка',
+  margin: 'Внешний отступ',
+} : {}
+const boxElement = ref(null)
+const diagramPart = ref('')
+const hoveredControl = ref('')
+const focusedControl = ref('')
+const controlPart = computed(() => hoveredControl.value || focusedControl.value)
+const activeBoxPart = computed(() => diagramPart.value || controlPart.value)
 const exampleStyles = computed(() => Object.fromEntries(
   props.lesson.controls.map(({ name, unit = '' }) => [`--demo-${name}`, `${values[name]}${unit}`]),
 ))
@@ -16,6 +27,22 @@ const exampleStyles = computed(() => Object.fromEntries(
 function reset() {
   Object.assign(values, defaults)
   formMessage.value = ''
+}
+
+function inspectBox(event) {
+  if (event.pointerType === 'touch') return
+  const { target, currentTarget, clientX, clientY } = event
+
+  if (target === currentTarget) {
+    diagramPart.value = 'margin'
+  } else if (target === boxElement.value) {
+    const { top, right, bottom, left } = target.getBoundingClientRect()
+    // Рамка и padding принадлежат одному элементу. Рамку находим по расстоянию до края.
+    const edgeDistance = Math.min(clientY - top, right - clientX, bottom - clientY, clientX - left)
+    diagramPart.value = edgeDistance < values.border ? 'border' : 'padding'
+  } else {
+    diagramPart.value = ''
+  }
 }
 </script>
 
@@ -27,11 +54,12 @@ function reset() {
         <button class="text-button" type="button" @click="reset">Сбросить настройки</button>
       </div>
 
-      <div class="example-stage" :style="exampleStyles">
-        <div v-if="lesson.id === 'box'" class="demo-box-diagram">
-          <div class="demo-box">
+      <div class="example-stage" :class="{ 'example-stage--box': lesson.id === 'box' }" :style="exampleStyles">
+        <div v-if="lesson.id === 'box'" class="demo-box-diagram" :data-active-part="activeBoxPart" @pointermove="inspectBox" @pointerleave="diagramPart = ''">
+          <div ref="boxElement" class="demo-box">
             <div class="demo-box__content">Content</div>
           </div>
+          <span v-if="diagramPart" class="box-tooltip box-tooltip--diagram" role="tooltip">{{ boxHints[diagramPart] }}</span>
         </div>
 
         <div v-else-if="lesson.id === 'flex'" class="demo-flex">
@@ -77,7 +105,14 @@ function reset() {
     </div>
 
     <div class="controls-pane">
-      <label v-for="control in lesson.controls" :key="control.name" class="control">
+      <label
+        v-for="control in lesson.controls"
+        :key="control.name"
+        class="control"
+        :class="{ 'control--box': boxHints[control.name] }"
+        @pointerenter="hoveredControl = boxHints[control.name] ? control.name : ''"
+        @pointerleave="hoveredControl = ''"
+      >
         <span class="control-label">
           {{ control.label }}
           <span v-if="!control.options" class="control-value">{{ values[control.name] }}{{ control.unit }}</span>
@@ -87,7 +122,26 @@ function reset() {
             {{ option.label ?? option }}
           </option>
         </select>
-        <input v-else v-model.number="values[control.name]" type="range" :min="control.min" :max="control.max" :step="control.step ?? 1" />
+        <input
+          v-else
+          v-model.number="values[control.name]"
+          type="range"
+          :min="control.min"
+          :max="control.max"
+          :step="control.step ?? 1"
+          :aria-label="boxHints[control.name] ? control.label : undefined"
+          :aria-describedby="boxHints[control.name] ? `box-tip-${control.name}` : undefined"
+          @focus="focusedControl = boxHints[control.name] ? control.name : ''"
+          @blur="focusedControl = ''"
+          @keydown.esc="focusedControl = ''; hoveredControl = ''"
+        />
+        <span
+          v-if="boxHints[control.name]"
+          v-show="!diagramPart && controlPart === control.name"
+          :id="`box-tip-${control.name}`"
+          class="box-tooltip box-tooltip--control"
+          role="tooltip"
+        >{{ boxHints[control.name] }}</span>
       </label>
     </div>
   </div>
